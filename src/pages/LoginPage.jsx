@@ -148,7 +148,7 @@ export default function LoginPage() {
                 src="/assests/logo/3.png"
                 alt="Logo 3"
                 className="w-16 h-16 rounded-full object-cover animate-fadeInUp"
-                style={{ animationDelay: '200ms' }, {background: 'rgb(255, 255, 255)'}}
+                style={{ animationDelay: '200ms', background: 'rgb(255, 255, 255)' }}
               />
               <img
                 src="/assests/logo/4.png"
