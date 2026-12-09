@@ -7,7 +7,7 @@ import StudentSearchInput from '../../components/reports/StudentSearchInput';
 import { formatDateShort } from '../../utils/dateHelpers';
 import { formatNumber } from '../../utils/portalHelpers';
 import EnhancedDateRangePicker from '../../components/reports/EnhancedDateRangePicker';
-import { useReportFilters, formatComparisonPeriod } from '../../hooks/reports/useReportFilters';
+import { useReportFilters } from '../../hooks/reports/useReportFilters';
 import { getStudentReportData, getAllClasses, getAllWasteTypes } from '../../firebase/reports';
 import StudentAvatar from '../../components/ui/StudentAvatar';
 import { getClassGradient } from '../../utils/studentUtils';
@@ -229,7 +229,7 @@ export default function StudentReport() {
           {/* KPI Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {stats.map((stat, index) => (
-              <StatCard key={index} {...stat} loading={loading} comparisonRange={comparisonRange} />
+              <StatCard key={index} {...stat} loading={loading} />
             ))}
           </div>
 
@@ -384,7 +384,7 @@ const gradientColors = {
   emerald: 'from-emerald-500 to-teal-500',
 };
 
-function StatCard({ icon: Icon, label, value, change, suffix = '', prefix = '', isCurrency = false, loading, comparisonRange }) {
+function StatCard({ icon: Icon, label, value, change, suffix = '', prefix = '', isCurrency = false, loading }) {
   const cardColor = getKPIColor(label);
   const gradient = gradientColors[cardColor];
   const isTotalEntries = /entry|entri|count|jumlah entri/i.test(label || '');
@@ -432,11 +432,6 @@ function StatCard({ icon: Icon, label, value, change, suffix = '', prefix = '', 
         {prefix}{displayValue}{suffix}
       </div>
       <div className="text-sm text-gray-500">{label}</div>
-      {comparisonRange && (
-        <div className="text-xs text-gray-400 mt-1">
-          {formatComparisonPeriod(comparisonRange.from, comparisonRange.to)}
-        </div>
-      )}
     </div>
   );
 }
